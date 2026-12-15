@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Crumbs | Homemade Cakes</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .cake-size {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font: inherit;
+            background: #fff;
+        }
+        .cake-info label {
+            display: block;
+            margin-top: 12px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">Sweet<span>Crumbs.</span></div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#cakes">Our Cakes</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <a href="#cakes" class="nav-btn">Order Now</a>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="tagline">FRESHLY BAKED WITH LOVE</span>
+
+            <h1>Life is Better<br>With <span>Cake!</span></h1>
+
+            <p>
+                Delicious homemade cakes made with love,
+                fresh ingredients and a little sweetness.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#cakes" class="primary-btn">Explore Cakes</a>
+                <a href="#about" class="secondary-btn">Learn More</a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800"
+                alt="Beautiful chocolate cake">
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+        <div class="feature">
+            <span>🎂</span>
+            <h3>Homemade</h3>
+            <p>Made with love</p>
+        </div>
+
+        <div class="feature">
+            <span>🍓</span>
+            <h3>Fresh Ingredients</h3>
+            <p>Fresh and delicious</p>
+        </div>
+
+        <div class="feature">
+            <span>💝</span>
+            <h3>Made For You</h3>
+            <p>Custom cake designs</p>
+        </div>
+
+        <div class="feature">
+            <span>🚚</span>
+            <h3>Easy Ordering</h3>
+            <p>Order from home</p>
+        </div>
+    </section>
+
+    <!-- CAKES SECTION -->
+    <section class="cakes-section" id="cakes">
+
+        <div class="section-heading">
+            <span>OUR SPECIAL COLLECTION</span>
+            <h2>Our Delicious Cakes</h2>
+            <p>Find the perfect cake for your special moments.</p>
+        </div>
+
+        <div class="cake-container">
+
+            <div class="cake-card">
+                <img
+                    src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600"
+                    alt="Chocolate cake">
+
+                <div class="cake-info">
+                    <h3>Chocolate Cake</h3>
+                    <p>Rich and creamy chocolate cake.</p>
+                    <label for="chocolateSize">Choose Cake Size:</label>
+                    <select id="chocolateSize" class="cake-size"
+                        onchange="updateCakePrice('chocolateSize', 'chocolatePrice')">
+                        <option value="1">1 Pound</option>
+                        <option value="2">2 Pound</option>
+                        <option value="3">3 Pound</option>
+                        <option value="4">4 Pound</option>
+                    </select>
+                    <div class="cake-bottom">
+                        <strong id="chocolatePrice">Rs. 600</strong>
+                        <button onclick="orderCake('Chocolate Cake', 'chocolateSize')">
+                            Order Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cake-card">
+                <img
+                    src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600"
+                    alt="Strawberry cake">
+
+                <div class="cake-info">
+                    <h3>Strawberry Cake</h3>
+                    <p>Sweet strawberry cream delight.</p>
+                    <label for="strawberrySize">Choose Cake Size:</label>
+                    <select id="strawberrySize" class="cake-size"
+                        onchange="updateCakePrice('strawberrySize', 'strawberryPrice')">
+                        <option value="1">1 Pound</option>
+                        <option value="2">2 Pound</option>
+                        <option value="3">3 Pound</option>
+                        <option value="4">4 Pound</option>
+                    </select>
+                    <div class="cake-bottom">
+                        <strong id="strawberryPrice">Rs. 600</strong>
+                        <button onclick="orderCake('Strawberry Cake', 'strawberrySize')">
+                            Order Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cake-card">
+                <img
+                    src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600"
+                    alt="Birthday cake">
+
+                <div class="cake-info">
+                    <h3>Birthday Cake</h3>
+                    <p>Make your birthday unforgettable.</p>
+                    <label for="birthdaySize">Choose Cake Size:</label>
+                    <select id="birthdaySize" class="cake-size"
+                        onchange="updateCakePrice('birthdaySize', 'birthdayPrice')">
+                        <option value="1">1 Pound</option>
+                        <option value="2">2 Pound</option>
+                        <option value="3">3 Pound</option>
+                        <option value="4">4 Pound</option>
+                    </select>
+                    <div class="cake-bottom">
+                        <strong id="birthdayPrice">Rs. 600</strong>
+                        <button onclick="orderCake('Birthday Cake', 'birthdaySize')">
+                            Order Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+        <div class="about-image">
+            <img
+                src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=700"
+                alt="Homemade dessert">
+        </div>
+
+        <div class="about-content">
+            <span>OUR STORY</span>
+            <h2>Baked With Love, Made For You</h2>
+            <p>
+                Every cake tells a story. We make homemade cakes
+                with fresh ingredients, care and passion.
+                Our goal is to make your special moments sweeter.
+            </p>
+            <a href="#contact" class="primary-btn">Contact Us</a>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+        <span>LET'S MAKE YOUR DAY SWEETER</span>
+        <h2>Ready To Order Your Cake?</h2>
+        <p>Contact us and order your favourite homemade cake.</p>
+
+        <button onclick="contactWhatsApp()" class="primary-btn">
+            Order On WhatsApp
+        </button>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h2>Sweet<span>Crumbs.</span></h2>
+        <p>Homemade Happiness In Every Bite ❤️</p>
+        <p>© 2026 Sweet Crumbs. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
