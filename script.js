@@ -3,18 +3,39 @@
 // Customer ka WhatsApp number
 const WHATSAPP_NUMBER = "923027482183";
 
-// 1 se 4 pound tak cake prices
+// Har cake flavour ki 1 se 4 pound tak alag prices
 const CAKE_PRICES = {
-    1: 600,
-    2: 1200,
-    3: 1800,
-    4: 2400
+    vanilla: {
+        1: 500,
+        2: 1000,
+        3: 1500,
+        4: 2000
+    },
+    chocolate: {
+        1: 550,
+        2: 1200,
+        3: 1800,
+        4: 2100
+    },
+    strawberry: {
+        1: 650,
+        2: 1800,
+        3: 2000,
+        4: 2300
+    },
+    birthday: {
+        1: 600,
+        2: 1200,
+        3: 1800,
+        4: 2400
+    }
 };
 
-// Selected size ke mutabiq price update karna
-function updateCakePrice(sizeSelectId, priceElementId) {
+// Selected size aur cake flavour ke mutabiq price update karna
+function updateCakePrice(flavour, sizeSelectId, priceElementId) {
     const size = document.getElementById(sizeSelectId).value;
-    const price = CAKE_PRICES[size];
+    const price = CAKE_PRICES[flavour][size];
+
     document.getElementById(priceElementId).textContent =
         "Rs. " + price.toLocaleString("en-PK");
 }
@@ -31,10 +52,10 @@ function sendWhatsApp(message) {
     window.open(url, "_blank");
 }
 
-// Cake order button: cake name, size aur price WhatsApp par bhejna
-function orderCake(cakeName, sizeSelectId) {
+// Cake order button: cake name, size aur us cake ki sahi price WhatsApp par bhejna
+function orderCake(cakeName, flavour, sizeSelectId) {
     const size = document.getElementById(sizeSelectId).value;
-    const price = CAKE_PRICES[size];
+    const price = CAKE_PRICES[flavour][size];
 
     const message =
         "Assalam-o-Alaikum! I want to order:\n" +
@@ -55,7 +76,8 @@ function contactWhatsApp() {
 
 // Page load par tamam cake prices set karna
 document.addEventListener("DOMContentLoaded", function() {
-    updateCakePrice("chocolateSize", "chocolatePrice");
-    updateCakePrice("strawberrySize", "strawberryPrice");
-    updateCakePrice("birthdaySize", "birthdayPrice");
+    updateCakePrice("vanilla", "vanillaSize", "vanillaPrice");
+    updateCakePrice("chocolate", "chocolateSize", "chocolatePrice");
+    updateCakePrice("strawberry", "strawberrySize", "strawberryPrice");
+    updateCakePrice("birthday", "birthdaySize", "birthdayPrice");
 });

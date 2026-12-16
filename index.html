@@ -102,6 +102,32 @@
 
         <div class="cake-container">
 
+
+            <div class="cake-card">
+                <img
+                    src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?w=600"
+                    alt="Vanilla cake">
+
+                <div class="cake-info">
+                    <h3>Vanilla Cake</h3>
+                    <p>Soft and delicious classic vanilla cake.</p>
+                    <label for="vanillaSize">Choose Cake Size:</label>
+                    <select id="vanillaSize" class="cake-size"
+                        onchange="updateCakePrice('vanilla', 'vanillaSize', 'vanillaPrice')">
+                        <option value="1">1 Pound</option>
+                        <option value="2">2 Pound</option>
+                        <option value="3">3 Pound</option>
+                        <option value="4">4 Pound</option>
+                    </select>
+                    <div class="cake-bottom">
+                        <strong id="vanillaPrice">Rs. 500</strong>
+                        <button onclick="orderCake('Vanilla Cake', 'vanilla', 'vanillaSize')">
+                            Order Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
             <div class="cake-card">
                 <img
                     src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600"
@@ -112,15 +138,15 @@
                     <p>Rich and creamy chocolate cake.</p>
                     <label for="chocolateSize">Choose Cake Size:</label>
                     <select id="chocolateSize" class="cake-size"
-                        onchange="updateCakePrice('chocolateSize', 'chocolatePrice')">
+                        onchange="updateCakePrice('chocolate', 'chocolateSize', 'chocolatePrice')">
                         <option value="1">1 Pound</option>
                         <option value="2">2 Pound</option>
                         <option value="3">3 Pound</option>
                         <option value="4">4 Pound</option>
                     </select>
                     <div class="cake-bottom">
-                        <strong id="chocolatePrice">Rs. 600</strong>
-                        <button onclick="orderCake('Chocolate Cake', 'chocolateSize')">
+                        <strong id="chocolatePrice">Rs. 550</strong>
+                        <button onclick="orderCake('Chocolate Cake', 'chocolate', 'chocolateSize')">
                             Order Now
                         </button>
                     </div>
@@ -137,15 +163,15 @@
                     <p>Sweet strawberry cream delight.</p>
                     <label for="strawberrySize">Choose Cake Size:</label>
                     <select id="strawberrySize" class="cake-size"
-                        onchange="updateCakePrice('strawberrySize', 'strawberryPrice')">
+                        onchange="updateCakePrice('strawberry', 'strawberrySize', 'strawberryPrice')">
                         <option value="1">1 Pound</option>
                         <option value="2">2 Pound</option>
                         <option value="3">3 Pound</option>
                         <option value="4">4 Pound</option>
                     </select>
                     <div class="cake-bottom">
-                        <strong id="strawberryPrice">Rs. 600</strong>
-                        <button onclick="orderCake('Strawberry Cake', 'strawberrySize')">
+                        <strong id="strawberryPrice">Rs. 650</strong>
+                        <button onclick="orderCake('Strawberry Cake', 'strawberry', 'strawberrySize')">
                             Order Now
                         </button>
                     </div>
@@ -162,7 +188,7 @@
                     <p>Make your birthday unforgettable.</p>
                     <label for="birthdaySize">Choose Cake Size:</label>
                     <select id="birthdaySize" class="cake-size"
-                        onchange="updateCakePrice('birthdaySize', 'birthdayPrice')">
+                        onchange="updateCakePrice('birthday', 'birthdaySize', 'birthdayPrice')">
                         <option value="1">1 Pound</option>
                         <option value="2">2 Pound</option>
                         <option value="3">3 Pound</option>
@@ -170,7 +196,7 @@
                     </select>
                     <div class="cake-bottom">
                         <strong id="birthdayPrice">Rs. 600</strong>
-                        <button onclick="orderCake('Birthday Cake', 'birthdaySize')">
+                        <button onclick="orderCake('Birthday Cake', 'birthday', 'birthdaySize')">
                             Order Now
                         </button>
                     </div>
